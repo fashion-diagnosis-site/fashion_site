@@ -11,11 +11,6 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[7.2].define(version: 2025_11_06_101617) do
-  create_schema "neon_auth"
-
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
-
   create_table "perfumes", force: :cascade do |t|
     t.string "question1"
     t.string "question2"
@@ -28,7 +23,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_11_06_101617) do
     t.string "question7"
     t.string "question8"
     t.string "question9"
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.index ["user_id"], name: "index_perfumes_on_user_id"
   end
 
@@ -37,7 +32,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_11_06_101617) do
     t.text "about"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
+    t.integer "user_id", null: false
     t.index ["user_id"], name: "index_tweets_on_user_id"
   end
 
